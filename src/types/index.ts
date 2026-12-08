@@ -52,6 +52,8 @@ export interface Project {
   description: string;
   longDescription?: string;
   image?: string;
+  screenshots?: string[];
+  accentColor?: string;
   technologies: string[];
   github?: string;
   liveDemo?: string;

@@ -8,13 +8,15 @@ import type {
   Achievement,
   SuggestedQuestion,
 } from '@/types';
-import avatarImg from '@/assets/me.png';
+import avatarImg from '@/assets/portfolio.jpeg';
 import freshFruitsImg from '@/assets/fresh-fruits.png';
 import adminDashboard from '@/assets//admin.png';
 import eLearningImg from '@/assets/e-learning.png';
 import foodieImg from '@/assets/foodie.png';
 import awjImg from '@/assets/awj.png';
 import foodDeliverImg from '@/assets/food-deliver.png';
+import gym1Img from '@/assets/gym1.png';
+import gym2Img from '@/assets/gym2.png';
 
 // ==================== Personal Info ====================
 export const personalInfo: PersonalInfo = {
@@ -147,6 +149,22 @@ export const experiences: Experience[] = [
 
 // ==================== Projects ====================
 export const projects: Project[] = [
+  {
+    id: "proj0",
+    title: "IRONVERSE",
+    description:
+      'Immersive 3D fitness experience featuring dark cinematic visuals, neon lime accents, scroll-driven storytelling, and an interactive gym environment.',
+    longDescription:
+      'IRONVERSE ("YOUR BODY. YOUR RULES.") is a creative frontend and 3D fitness web experience built with dark cinematic direction, neon lime accents, scroll-controlled transitions, and interactive visual sections.',
+    image: gym1Img,
+    screenshots: [gym1Img, gym2Img],
+    accentColor: '#c8ff00',
+    technologies: ['React.js', 'Three.js', 'TypeScript', 'GSAP', 'Tailwind CSS'],
+    liveDemo: 'https://iironix-gym.vercel.app/',
+    status: 'completed',
+    featured: true,
+    category: "Creative Frontend / 3D Fitness Experience",
+  },
   {
     id: "proj1",
     title: "Barber Booking System",

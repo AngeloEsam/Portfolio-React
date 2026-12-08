@@ -1,46 +1,50 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Sun, Moon, Menu, X, Code2 } from 'lucide-react';
+import { Sun, Moon, Menu, X } from 'lucide-react';
 import { useTheme } from '@/contexts/ThemeContext';
 
 const NAV_LINKS = [
-  { label: 'About', href: '#about' },
-  { label: 'Skills', href: '#skills' },
-  { label: 'Experience', href: '#experience' },
-  { label: 'Projects', href: '#projects' },
-  { label: 'Education', href: '#education' },
-  { label: 'Contact', href: '#contact' },
+  { label: 'HOME', href: '#hero' },
+  { label: 'ABOUT', href: '#about' },
+  { label: 'WORK', href: '#projects' },
+  { label: 'EXPERIENCE', href: '#experience' },
+  { label: 'CONTACT', href: '#contact' },
 ];
 
 export default function Navbar() {
   const { isDark, toggleTheme } = useTheme();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState('');
+  const [activeSection, setActiveSection] = useState('hero');
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20);
+    const onScroll = () => setScrolled(window.scrollY > 24);
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  // Close mobile menu on resize
   useEffect(() => {
-    const onResize = () => { if (window.innerWidth >= 768) setMobileOpen(false); };
+    const onResize = () => {
+      if (window.innerWidth >= 768) setMobileOpen(false);
+    };
     window.addEventListener('resize', onResize);
     return () => window.removeEventListener('resize', onResize);
   }, []);
 
-  // Active section highlight via IntersectionObserver
   useEffect(() => {
-    const ids = NAV_LINKS.map(l => l.href.slice(1));
+    const ids = NAV_LINKS.map((l) => l.href.slice(1));
     const observer = new IntersectionObserver(
       (entries) => {
-        entries.forEach(e => { if (e.isIntersecting) setActiveSection(e.target.id); });
+        entries.forEach((e) => {
+          if (e.isIntersecting) setActiveSection(e.target.id);
+        });
       },
-      { threshold: 0.4 }
+      { threshold: 0.35 }
     );
-    ids.forEach(id => { const el = document.getElementById(id); if (el) observer.observe(el); });
+    ids.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
     return () => observer.disconnect();
   }, []);
 
@@ -53,59 +57,66 @@ export default function Navbar() {
   return (
     <>
       <motion.header
-        initial={{ y: -80, opacity: 0 }}
+        initial={{ y: -40, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+        transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
           scrolled
-            ? 'glass bg-white/80 dark:bg-slate-900/80 border-b border-slate-200/50 dark:border-slate-700/50 shadow-lg shadow-slate-200/20 dark:shadow-slate-900/20'
+            ? 'glass bg-white/85 dark:bg-[#05070c]/80 border-b border-slate-200/70 dark:border-white/10'
             : 'bg-transparent'
         }`}
       >
-        <nav className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-          {/* Logo */}
+        <nav className="w-full max-w-7xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between">
+          {/* Minimal Brand Mark */}
           <a
             href="#hero"
-            onClick={(e) => { e.preventDefault(); handleNavClick('#hero'); }}
-            className="flex items-center gap-2 group"
+            onClick={(e) => {
+              e.preventDefault();
+              handleNavClick('#hero');
+            }}
+            className="flex items-center gap-3 group"
           >
-            <div className="w-9 h-9 rounded-xl bg-linear-to-br from-blue-500 to-violet-600 flex items-center justify-center shadow-lg shadow-blue-500/30 group-hover:shadow-blue-500/50 transition-shadow">
-              <Code2 size={18} className="text-white" />
-            </div>
-            <span className="font-bold text-xl gradient-text hidden sm:block">Angelo</span>
+            <span className="w-2 h-2 rounded-full bg-blue-500 group-hover:scale-125 transition-transform shadow-[0_0_12px_#3b82f6]" />
+            <span className="font-mono text-xs sm:text-sm font-semibold tracking-[0.22em] text-slate-900 dark:text-white uppercase">
+              Angelo Essam
+            </span>
           </a>
 
-          {/* Desktop Links */}
-          <ul className="hidden md:flex items-center gap-1">
-            {NAV_LINKS.map((link) => (
-              <li key={link.href}>
-                <a
-                  href={link.href}
-                  onClick={(e) => { e.preventDefault(); handleNavClick(link.href); }}
-                  className={`relative px-4 py-2 rounded-xl text-sm font-medium transition-all duration-200 ${
-                    activeSection === link.href.slice(1)
-                      ? 'text-blue-500 dark:text-blue-400'
-                      : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800'
-                  }`}
-                >
-                  {link.label}
-                  {activeSection === link.href.slice(1) && (
-                    <motion.div
-                      layoutId="nav-indicator"
-                      className="absolute bottom-0 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-blue-500"
-                    />
-                  )}
-                </a>
-              </li>
-            ))}
+          {/* Desktop Minimal Links */}
+          <ul className="hidden md:flex items-center gap-8">
+            {NAV_LINKS.map((link) => {
+              const isActive = activeSection === link.href.slice(1);
+              return (
+                <li key={link.href}>
+                  <a
+                    href={link.href}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      handleNavClick(link.href);
+                    }}
+                    className={`relative font-mono text-xs tracking-[0.2em] uppercase transition-colors duration-200 py-1 ${
+                      isActive ? 'text-slate-950 dark:text-white font-semibold' : 'text-slate-500 dark:text-slate-400 hover:text-slate-950 dark:hover:text-white'
+                    }`}
+                  >
+                    {link.label}
+                    {isActive && (
+                      <motion.span
+                        layoutId="nav-active-line"
+                        className="absolute -bottom-1 left-0 right-0 h-px bg-blue-500"
+                      />
+                    )}
+                  </a>
+                </li>
+              );
+            })}
           </ul>
 
-          {/* Right: Theme + Mobile toggle */}
+          {/* Right Controls */}
           <div className="flex items-center gap-2">
             <button
               onClick={toggleTheme}
               aria-label="Toggle theme"
-              className="p-2.5 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all duration-200 hover:scale-110 active:scale-95"
+              className="p-2 rounded-lg text-slate-600 dark:text-slate-400 hover:text-slate-950 dark:hover:text-white hover:bg-slate-200/60 dark:hover:bg-white/5 transition-colors cursor-pointer"
             >
               <AnimatePresence mode="wait" initial={false}>
                 {isDark ? (
@@ -117,7 +128,7 @@ export default function Navbar() {
                     transition={{ duration: 0.2 }}
                     className="block"
                   >
-                    <Sun size={20} />
+                    <Sun size={17} />
                   </motion.span>
                 ) : (
                   <motion.span
@@ -128,7 +139,7 @@ export default function Navbar() {
                     transition={{ duration: 0.2 }}
                     className="block"
                   >
-                    <Moon size={20} />
+                    <Moon size={17} />
                   </motion.span>
                 )}
               </AnimatePresence>
@@ -137,55 +148,44 @@ export default function Navbar() {
             <button
               onClick={() => setMobileOpen((o) => !o)}
               aria-label="Toggle menu"
-              className="md:hidden p-2.5 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all duration-200"
+              className="md:hidden p-2 rounded-lg text-slate-700 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white hover:bg-slate-200/60 dark:hover:bg-white/5 transition-colors cursor-pointer"
             >
-              <AnimatePresence mode="wait" initial={false}>
-                {mobileOpen ? (
-                  <motion.span key="x" initial={{ rotate: -90, opacity: 0 }} animate={{ rotate: 0, opacity: 1 }} exit={{ rotate: 90, opacity: 0 }} transition={{ duration: 0.15 }} className="block">
-                    <X size={22} />
-                  </motion.span>
-                ) : (
-                  <motion.span key="menu" initial={{ rotate: 90, opacity: 0 }} animate={{ rotate: 0, opacity: 1 }} exit={{ rotate: -90, opacity: 0 }} transition={{ duration: 0.15 }} className="block">
-                    <Menu size={22} />
-                  </motion.span>
-                )}
-              </AnimatePresence>
+              {mobileOpen ? <X size={20} /> : <Menu size={20} />}
             </button>
           </div>
         </nav>
       </motion.header>
 
-      {/* Mobile Menu */}
+      {/* Mobile Drawer */}
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
-            initial={{ opacity: 0, y: -20 }}
+            initial={{ opacity: 0, y: -16 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
+            exit={{ opacity: 0, y: -16 }}
             transition={{ duration: 0.25, ease: 'easeOut' }}
-            className="fixed top-16 left-0 right-0 z-40 glass bg-white/95 dark:bg-slate-900/95 border-b border-slate-200/50 dark:border-slate-700/50 shadow-xl md:hidden"
+            className="fixed top-20 left-0 right-0 z-40 glass bg-white/95 dark:bg-[#05070c]/95 border-b border-slate-200 dark:border-white/10 md:hidden"
           >
-            <ul className="p-4 flex flex-col gap-1">
-              {NAV_LINKS.map((link, i) => (
-                <motion.li
-                  key={link.href}
-                  initial={{ opacity: 0, x: -20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: i * 0.05, duration: 0.25 }}
-                >
-                  <a
-                    href={link.href}
-                    onClick={(e) => { e.preventDefault(); handleNavClick(link.href); }}
-                    className={`flex items-center px-4 py-3 rounded-xl text-sm font-medium transition-all duration-200 ${
-                      activeSection === link.href.slice(1)
-                        ? 'bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400'
-                        : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
-                    }`}
-                  >
-                    {link.label}
-                  </a>
-                </motion.li>
-              ))}
+            <ul className="px-6 py-6 flex flex-col gap-4">
+              {NAV_LINKS.map((link) => {
+                const isActive = activeSection === link.href.slice(1);
+                return (
+                  <li key={link.href}>
+                    <a
+                      href={link.href}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        handleNavClick(link.href);
+                      }}
+                      className={`block font-mono text-sm tracking-[0.22em] uppercase py-2 transition-colors ${
+                        isActive ? 'text-blue-600 dark:text-blue-400' : 'text-slate-600 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white'
+                      }`}
+                    >
+                      {link.label}
+                    </a>
+                  </li>
+                );
+              })}
             </ul>
           </motion.div>
         )}
