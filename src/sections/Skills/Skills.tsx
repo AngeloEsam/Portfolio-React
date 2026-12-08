@@ -36,7 +36,7 @@ export default function Skills() {
                   className={`px-4 py-2 rounded-full font-mono text-xs tracking-[0.15em] uppercase border transition-all duration-300 cursor-pointer ${
                     isSelected
                       ? 'bg-slate-950 text-white border-slate-950 dark:bg-white dark:text-slate-950 dark:border-white font-bold'
-                      : 'border-slate-300 dark:border-white/15 text-slate-600 dark:text-slate-400 hover:text-slate-950 dark:hover:text-white hover:border-slate-400 dark:hover:border-white/30 bg-white dark:bg-white/[0.02]'
+                      : 'border-slate-300 dark:border-white/15 text-slate-600 dark:text-slate-400 hover:text-slate-950 dark:hover:text-white hover:border-slate-400 dark:hover:border-white/30 bg-white dark:bg-white/2'
                   }`}
                 >
                   {cat.category}
@@ -62,7 +62,7 @@ export default function Skills() {
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.35, delay: idx * 0.04 }}
-                className="group p-5 rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-white/[0.02] hover:bg-white dark:hover:bg-white/[0.05] hover:border-blue-500/40 transition-all duration-300"
+                className="group p-5 rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-white/2 hover:bg-white dark:hover:bg-white/5 hover:border-blue-500/40 transition-all duration-300"
               >
                 <div className="flex items-center justify-between mb-3">
                   <span className="text-lg">{skill.icon}</span>

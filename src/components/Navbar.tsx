@@ -78,7 +78,7 @@ export default function Navbar() {
           >
             <span className="w-2 h-2 rounded-full bg-blue-500 group-hover:scale-125 transition-transform shadow-[0_0_12px_#3b82f6]" />
             <span className="font-mono text-xs sm:text-sm font-semibold tracking-[0.22em] text-slate-900 dark:text-white uppercase">
-              Angelo Essam
+              Angelo Esam
             </span>
           </a>
 

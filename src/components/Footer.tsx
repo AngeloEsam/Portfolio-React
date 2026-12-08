@@ -57,7 +57,7 @@ export default function Footer() {
           {/* Copyright & Back to top */}
           <div className="flex items-center gap-5">
             <p className="font-mono text-[11px] tracking-[0.15em] uppercase text-slate-500">
-              &copy; {year} {name} Essam
+              &copy; {year} {name} Esam
             </p>
             <button
               onClick={scrollToTop}

@@ -21,7 +21,7 @@ const schema = z.object({
   name: z.string().min(2, 'Name must be at least 2 characters'),
   email: z.string().email('Please enter a valid email'),
   subject: z.string().min(4, 'Subject must be at least 4 characters'),
-  message: z.string().min(20, 'Message must be at least 20 characters'),
+  message: z.string().min(10, 'Message must be at least 20 characters'),
 });
 type FormData = z.infer<typeof schema>;
 
@@ -165,7 +165,7 @@ export default function Contact() {
                   href={item.href}
                   target={item.href.startsWith('http') ? '_blank' : undefined}
                   rel="noopener noreferrer"
-                  className="group flex items-center justify-between p-5 rounded-2xl border border-slate-200 dark:border-white/10 bg-white/80 dark:bg-white/[0.02] hover:bg-white dark:hover:bg-white/[0.05] hover:border-blue-500/40 transition-all duration-300"
+                  className="group flex items-center justify-between p-5 rounded-2xl border border-slate-200 dark:border-white/10 bg-white/80 dark:bg-white/2 hover:bg-white dark:hover:bg-white/5 hover:border-blue-500/40 transition-all duration-300"
                 >
                   <div>
                     <span className="font-mono text-[10px] tracking-[0.22em] uppercase text-slate-500 block mb-1">
@@ -183,7 +183,7 @@ export default function Contact() {
               ) : (
                 <div
                   key={item.label}
-                  className="flex items-center justify-between p-5 rounded-2xl border border-slate-200 dark:border-white/10 bg-white/80 dark:bg-white/[0.02]"
+                  className="flex items-center justify-between p-5 rounded-2xl border border-slate-200 dark:border-white/10 bg-white/80 dark:bg-white/2"
                 >
                   <div>
                     <span className="font-mono text-[10px] tracking-[0.22em] uppercase text-slate-500 block mb-1">
@@ -226,7 +226,7 @@ export default function Contact() {
                   <input
                     {...register('name')}
                     placeholder="John Doe"
-                    className={`w-full px-4 py-3.5 rounded-2xl bg-slate-50 dark:bg-white/[0.03] border text-slate-950 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 outline-none focus:ring-2 focus:ring-blue-500/60 transition-all text-sm ${
+                    className={`w-full px-4 py-3.5 rounded-2xl bg-slate-50 dark:bg-white/3 border text-slate-950 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 outline-none focus:ring-2 focus:ring-blue-500/60 transition-all text-sm ${
                       errors.name ? 'border-red-500' : 'border-slate-200 dark:border-white/10 focus:border-blue-500 dark:focus:border-blue-400'
                     }`}
                   />
@@ -246,7 +246,7 @@ export default function Contact() {
                     {...register('email')}
                     type="email"
                     placeholder="john@example.com"
-                    className={`w-full px-4 py-3.5 rounded-2xl bg-slate-50 dark:bg-white/[0.03] border text-slate-950 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 outline-none focus:ring-2 focus:ring-blue-500/60 transition-all text-sm ${
+                    className={`w-full px-4 py-3.5 rounded-2xl bg-slate-50 dark:bg-white/3 border text-slate-950 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 outline-none focus:ring-2 focus:ring-blue-500/60 transition-all text-sm ${
                       errors.email ? 'border-red-500' : 'border-slate-200 dark:border-white/10 focus:border-blue-500 dark:focus:border-blue-400'
                     }`}
                   />
@@ -266,7 +266,7 @@ export default function Contact() {
                 <input
                   {...register('subject')}
                   placeholder="Project inquiry or collaboration"
-                  className={`w-full px-4 py-3.5 rounded-2xl bg-slate-50 dark:bg-white/[0.03] border text-slate-950 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 outline-none focus:ring-2 focus:ring-blue-500/60 transition-all text-sm ${
+                  className={`w-full px-4 py-3.5 rounded-2xl bg-slate-50 dark:bg-white/3 border text-slate-950 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 outline-none focus:ring-2 focus:ring-blue-500/60 transition-all text-sm ${
                     errors.subject ? 'border-red-500' : 'border-slate-200 dark:border-white/10 focus:border-blue-500 dark:focus:border-blue-400'
                   }`}
                 />
@@ -286,7 +286,7 @@ export default function Contact() {
                   {...register('message')}
                   rows={5}
                   placeholder="Tell me about your project, timeline, or idea..."
-                  className={`w-full px-4 py-3.5 rounded-2xl bg-slate-50 dark:bg-white/[0.03] border text-slate-950 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 outline-none focus:ring-2 focus:ring-blue-500/60 transition-all text-sm resize-none ${
+                  className={`w-full px-4 py-3.5 rounded-2xl bg-slate-50 dark:bg-white/3 border text-slate-950 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 outline-none focus:ring-2 focus:ring-blue-500/60 transition-all text-sm resize-none ${
                     errors.message ? 'border-red-500' : 'border-slate-200 dark:border-white/10 focus:border-blue-500 dark:focus:border-blue-400'
                   }`}
                 />
