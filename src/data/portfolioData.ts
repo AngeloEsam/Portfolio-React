@@ -17,6 +17,7 @@ import awjImg from '@/assets/awj.png';
 import foodDeliverImg from '@/assets/food-deliver.png';
 import gym1Img from '@/assets/gym1.png';
 import gym2Img from '@/assets/gym2.png';
+import eloraImg from '@/assets/elora.png';
 
 // ==================== Personal Info ====================
 export const personalInfo: PersonalInfo = {
@@ -166,6 +167,91 @@ export const projects: Project[] = [
     category: "Creative Frontend / 3D Fitness Experience",
   },
   {
+    id: 'proj11',
+    title: 'Elora',
+    description:
+      'Modern e-commerce platform with responsive design and smooth user experience for online shopping.',
+    image: eloraImg,
+    technologies: ['React.js', 'Tailwind CSS', 'TypeScript'],
+    liveDemo: 'https://elora-seven-omega.vercel.app/',
+    status: 'completed',
+    featured: false,
+    category: 'Frontend',
+  },
+  {
+    id: 'proj9',
+    title: 'Aug Tech | أوج تك',
+    description:
+      'Technology company landing page built with Next.js, focusing on professional corporate presentation.',
+    image: awjImg,
+    technologies: ['Next.js'],
+    liveDemo: 'https://landing-page-next-lake.vercel.app/',
+    status: 'completed',
+    featured: false,
+    category: 'Frontend',
+  },
+  {
+    id: 'proj7',
+    title: 'E-learning Website',
+    description:
+      'Educational platform landing page with responsive design for presenting courses and learning content.',
+    image: eLearningImg,
+    technologies: ['React.js'],
+    liveDemo: 'https://e-learning-react-js.vercel.app/',
+    status: 'completed',
+    featured: false,
+    category: 'Frontend',
+  },
+  {
+    id: 'proj6',
+    title: 'Fresh Fruits',
+    description:
+      'Responsive landing page for fresh fruits e-commerce with clean, modern UI focused on product presentation.',
+    image: freshFruitsImg,
+    technologies: ['React.js'],
+    liveDemo: 'https://fresh-fruits-react.vercel.app/',
+    status: 'completed',
+    featured: false,
+    category: 'Frontend',
+  },
+  {
+    id: "proj5",
+    title: "React Admin Dashboard",
+    description:
+      'Responsive admin dashboard for managing products, users, sales data, and analytics.',
+    image: adminDashboard,
+    technologies: ['React.js', 'Tailwind CSS', 'TypeScript'],
+    liveDemo: 'https://dashboard-react-js-flax.vercel.app/',
+    status: 'completed',
+    featured: true,
+    category: "Frontend",
+  },
+  {
+    id: 'proj8',
+    title: 'Foodie Zone',
+    description:
+      'Modern restaurant landing page built with React and Tailwind CSS, featuring responsive layout and clean design.',
+    image: foodieImg,
+    technologies: ['React.js', 'Tailwind CSS'],
+    liveDemo: 'https://foodie-tailwind-five.vercel.app/',
+    status: 'completed',
+    featured: false,
+    category: 'Frontend',
+  },
+  {
+    id: 'proj10',
+    title: 'Food Lover',
+    description:
+      'Restaurant landing page built with vanilla HTML, CSS, and JavaScript, featuring responsive design.',
+    image: foodDeliverImg,
+    technologies: ['HTML', 'CSS', 'JavaScript'],
+    liveDemo: 'https://food-deliver-zeta.vercel.app/',
+    status: 'completed',
+    featured: false,
+    category: 'Frontend',
+  },
+
+  {
     id: "proj1",
     title: "Barber Booking System",
     description:
@@ -209,78 +295,6 @@ export const projects: Project[] = [
     featured: true,
     category: "Backend",
   },
-  {
-    id: "proj5",
-    title: "React Admin Dashboard",
-    description:
-      'Responsive admin dashboard for managing products, users, sales data, and analytics.',
-    image: adminDashboard,
-    technologies: ['React.js', 'Tailwind CSS', 'TypeScript'],
-    liveDemo: 'https://dashboard-react-js-flax.vercel.app/',
-    status: 'completed',
-    featured: true,
-    category: "Frontend",
-  },
-  {
-    id: 'proj6',
-    title: 'Fresh Fruits',
-    description:
-      'Responsive landing page for fresh fruits e-commerce with clean, modern UI focused on product presentation.',
-    image: freshFruitsImg,
-    technologies: ['React.js'],
-    liveDemo: 'https://fresh-fruits-react.vercel.app/',
-    status: 'completed',
-    featured: false,
-    category: 'Frontend',
-  },
-  {
-    id: 'proj7',
-    title: 'E-learning Website',
-    description:
-      'Educational platform landing page with responsive design for presenting courses and learning content.',
-    image: eLearningImg,
-    technologies: ['React.js'],
-    liveDemo: 'https://e-learning-react-js.vercel.app/',
-    status: 'completed',
-    featured: false,
-    category: 'Frontend',
-  },
-  {
-    id: 'proj8',
-    title: 'Foodie Zone',
-    description:
-      'Modern restaurant landing page built with React and Tailwind CSS, featuring responsive layout and clean design.',
-    image: foodieImg,
-    technologies: ['React.js', 'Tailwind CSS'],
-    liveDemo: 'https://foodie-tailwind-five.vercel.app/',
-    status: 'completed',
-    featured: false,
-    category: 'Frontend',
-  },
-  {
-    id: 'proj9',
-    title: 'Aug Tech | أوج تك',
-    description:
-      'Technology company landing page built with Next.js, focusing on professional corporate presentation.',
-    image: awjImg,
-    technologies: ['Next.js'],
-    liveDemo: 'https://landing-page-next-lake.vercel.app/',
-    status: 'completed',
-    featured: false,
-    category: 'Frontend',
-  },
-  {
-    id: 'proj10',
-    title: 'Food Lover',
-    description:
-      'Restaurant landing page built with vanilla HTML, CSS, and JavaScript, featuring responsive design.',
-    image: foodDeliverImg,
-    technologies: ['HTML', 'CSS', 'JavaScript'],
-    liveDemo: 'https://food-deliver-zeta.vercel.app/',
-    status: 'completed',
-    featured: false,
-    category: 'Frontend',
-  },
 ];
 
 // ==================== Education ====================
@@ -320,7 +334,7 @@ export const certifications: Certification[] = [
     date: "2021",
     icon: "💻",
   },
-    {
+  {
     id: "cert2",
     title: "JavaScript Algorithms & Data Structures",
     issuer: "freeCodeCamp",
